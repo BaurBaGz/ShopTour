@@ -17,10 +17,11 @@ const TYPES = new Set<AnalyticsEventType>([
   "phone_click",
   "map_click",
   "tour_add",
+  "share",
 ]);
 
 // Нажатия, которые показывают намерение прийти в магазин: привязаны к магазину (или к товару магазина)
-const CLICK_TYPES = new Set<AnalyticsEventType>(["whatsapp_click", "phone_click", "map_click", "tour_add"]);
+const CLICK_TYPES = new Set<AnalyticsEventType>(["whatsapp_click", "phone_click", "map_click", "tour_add", "share"]);
 const SOURCES: AnalyticsSource[] = ["shoptour", "direct", "instagram", "external"];
 
 // Поисковые роботы, превью ссылок в мессенджерах, автотесты

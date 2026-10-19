@@ -262,6 +262,11 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
           <ProductPurchase
             product={product}
             contactPhone={contactPhone}
+            shareText={t.productPage.shareText(
+              product.name,
+              isForSale(product) ? formatPrice(product.price) : t.rent.perDay(formatPrice(rentPrice(product))),
+              store?.name ?? "ShopTour",
+            )}
             viewer={viewer}
             reserveOnOpen={reserveOnOpen}
             fitOnOpen={query.fit === "1"}

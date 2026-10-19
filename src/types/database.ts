@@ -604,6 +604,7 @@ export interface Database {
           phone_clicks: number;
           map_clicks: number;
           tour_adds: number;
+          shares?: number;
           reservations: number;
           picked_up: number;
           picked_up_sum: number;
@@ -658,7 +659,8 @@ export type AnalyticsEventType =
   | "whatsapp_click"
   | "phone_click"
   | "map_click"
-  | "tour_add";
+  | "tour_add"
+  | "share";
 export type UserListKind = "favorites" | "tour" | "recent";
 export type ReservationStatus = "new" | "confirmed" | "declined" | "completed" | "no_show";
 export type ReservationVisit = "today" | "tomorrow";

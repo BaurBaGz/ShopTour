@@ -390,6 +390,7 @@ const cabinet: CabinetDictionary = {
     phone: "Tapped “Call”",
     map: "Opened on the map",
     route: "Added to a route",
+    shared: "Shared with friends",
     ownLink: (n) =>
       `${n} ${s(n, "person", "people")} came through your own link (Instagram, messengers) — these are your followers, not new shoppers.`,
     footnote: (since) =>

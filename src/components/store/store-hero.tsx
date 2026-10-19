@@ -89,7 +89,7 @@ export function StoreHero({ store, stats, t, children }: StoreHeroProps) {
               Instagram
             </a>
           )}
-          <ShareStoreButton slug={store.slug} name={store.name} className={outline} />
+          <ShareStoreButton slug={store.slug} name={store.name} storeId={store.id} className={outline} />
         </div>
         {store.phone && <p className="mt-3 text-xs text-stone-500">{t.store.phone(displayPhone(store.phone))}</p>}
       </div>

@@ -208,6 +208,8 @@ export type StoreValue = {
   phoneClicks: number;
   mapClicks: number;
   tourAdds: number;
+  /** Отправили ссылку на товар или витрину друзьям */
+  shares: number;
   reservations: number;
   pickedUp: number;
   pickedUpSum: number;
@@ -226,6 +228,7 @@ export async function getStoreValue(storeId: string, days: number): Promise<Stor
     phoneClicks: Number(row?.phone_clicks ?? 0),
     mapClicks: Number(row?.map_clicks ?? 0),
     tourAdds: Number(row?.tour_adds ?? 0),
+    shares: Number(row?.shares ?? 0),
     reservations: Number(row?.reservations ?? 0),
     pickedUp: Number(row?.picked_up ?? 0),
     pickedUpSum: Number(row?.picked_up_sum ?? 0),

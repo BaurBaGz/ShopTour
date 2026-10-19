@@ -3,6 +3,7 @@
 import { track } from "@/lib/analytics";
 import { useCallback, useRef, useState } from "react";
 import { ReserveSheet } from "@/components/catalog/reserve-sheet";
+import { ShareProductButton } from "@/components/catalog/share-product-button";
 import { FavoriteButton } from "@/components/favorites/favorite-button";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { useT } from "@/lib/i18n/client";
@@ -27,6 +28,8 @@ type ProductPurchaseProps = {
   };
   /** Номер для WhatsApp (whatsapp или phone магазина) */
   contactPhone: string | null;
+  /** Текст для «Поделиться»: название, цена, магазин */
+  shareText: string;
   /** Вошедший покупатель (null — гость: бронь попросит войти) */
   viewer: { name: string; phone: string } | null;
   /** Вернулись после входа — открыть бронь сразу; значение — размер или «1» */
@@ -35,7 +38,7 @@ type ProductPurchaseProps = {
   fitOnOpen?: boolean;
 };
 
-export function ProductPurchase({ product, contactPhone, viewer, reserveOnOpen = null, fitOnOpen = false }: ProductPurchaseProps) {
+export function ProductPurchase({ product, contactPhone, shareText, viewer, reserveOnOpen = null, fitOnOpen = false }: ProductPurchaseProps) {
   const t = useT();
   const sizes = product.sizes ?? [];
   const stockOf = (size: string) => getSizeStock(product, size);
@@ -175,6 +178,7 @@ export function ProductPurchase({ product, contactPhone, viewer, reserveOnOpen =
           </a>
         )}
         <FavoriteButton productId={product.id} productName={product.name} variant="full" />
+        <ShareProductButton productId={product.id} text={shareText} />
       </div>
 
       {/* Телефон: цена и главное действие всегда под пальцем */}

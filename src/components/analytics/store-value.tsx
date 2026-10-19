@@ -17,6 +17,7 @@ export async function StoreValueBlock({ value }: { value: StoreValue }) {
     { label: c.phone, value: value.phoneClicks },
     { label: c.map, value: value.mapClicks },
     { label: c.route, value: value.tourAdds },
+    { label: c.shared, value: value.shares },
   ];
 
   return (
@@ -44,7 +45,7 @@ export async function StoreValueBlock({ value }: { value: StoreValue }) {
       </div>
 
       <h3 className="mt-5 text-sm font-medium text-stone-700">{c.intents}</h3>
-      <dl className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <dl className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {intents.map((item) => (
           <div key={item.label} className="rounded-xl border border-stone-200 px-3 py-2.5">
             <dt className="text-xs text-stone-500">{item.label}</dt>
